@@ -1,5 +1,13 @@
+
 import java.util.ArrayList;
 import java.util.Scanner;
+
+import models.ExternalAuditor;
+import models.GraduateStudent;
+import models.InternationalExchangeStudent;
+import models.RegularUndergrad;
+import models.TeachingAssistant;
+import models.UniversityPerson;
 
 public class UniversityLegacySystem {
 
