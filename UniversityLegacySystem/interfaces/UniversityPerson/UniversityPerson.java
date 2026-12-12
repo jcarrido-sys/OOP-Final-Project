@@ -1,3 +1,4 @@
+package interfaces.UniversityPerson;
 public abstract class UniversityPerson implements RegistrationOperation,    
 CourseEnrollmentOperation, BillingOperation, AcademicRecordOperation, ClearanceOperation {
 

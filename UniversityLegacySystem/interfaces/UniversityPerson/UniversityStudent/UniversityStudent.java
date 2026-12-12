@@ -1,3 +1,4 @@
+package interfaces.UniversityPerson.UniversityStudent;
 import java.util.ArrayList;
 
 public abstract class UniversityStudent extends UniversityPerson {
