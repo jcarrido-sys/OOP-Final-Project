@@ -34,8 +34,28 @@ public class InternationalExchangeStudent extends UniversityStudent {
 
     @Override
     public void dropCourse(String courseCode) {
-        courses.removeIf(c -> c.startsWith(courseCode));
-        System.out.println("[DROP] Removed " + courseCode + " from exchange record.");
+        for (int i = 0; i < courses.size(); i++) {
+            if (courses.get(i).startsWith(courseCode + " (")) {
+
+                String course = courses.get(i);
+
+                int start = course.indexOf("(") + 1;
+                int end = course.indexOf("u)");
+
+                int units = Integer.parseInt(
+                    course.substring(start, end)
+                );
+
+                totalUnits -= units;
+                courses.remove(i);
+
+                System.out.println("[DROP] Removed "
+                    + courseCode + " from exchange record.");
+
+                return;
+            }
+        }
+        System.out.println("[WARN] Course not found.");
     }
 
     @Override

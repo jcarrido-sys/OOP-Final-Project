@@ -28,7 +28,7 @@ public class UniversityLegacySystem {
             System.out.println("=======================================================");
             System.out.println("1. List All Registered Records");
             System.out.println("2. Register New Person");
-            System.out.println("3. Enroll Course");
+            System.out.println("3. Enroll Course / Drop Course");
             System.out.println("4. Assess Tuition / Billing & Apply Grant");
             System.out.println("5. Process Payment");
             System.out.println("6. View Official Record & Check Clearance");
@@ -61,6 +61,7 @@ public class UniversityLegacySystem {
                     }
                 }
             } else if (choice.equals("2")) {
+                
                 System.out.print("Type (1=Undergrad, 2=Grad, 3=Exchange, 4=TA, 5=Auditor): ");
                 String type = scanner.nextLine();
                 System.out.print("Enter ID: ");
@@ -103,14 +104,29 @@ public class UniversityLegacySystem {
                 } else {
                     System.out.println("[ERROR] Unknown type.");
                 }
+                
             } else if (choice.equals("3")) {
-                UniversityPerson entity = selectEntity();
-                if (entity != null) {
-                    System.out.print("Course Code (e.g., IT202): ");
-                    String code = scanner.nextLine();
-                    System.out.print("Units: ");
-                    int units = Integer.parseInt(scanner.nextLine());
-                    entity.enrollCourse(code, units);
+                System.out.print("Option (1=Enroll, 2=Drop): ");
+                String option = scanner.nextLine();
+                if (option.equals("1")) {
+                    UniversityPerson entity = selectEntity();
+                    if (entity != null) {
+                        System.out.print("Course Code (e.g., IT202): ");
+                        String code = scanner.nextLine();
+                        System.out.print("Units: ");
+                        int units = Integer.parseInt(scanner.nextLine());
+                        entity.enrollCourse(code, units);
+                    }
+                } else if (option.equals("2")) {
+                    UniversityPerson entity = selectEntity();
+                    if (entity != null) {
+                        entity.issueTranscriptOrRecord();
+                        System.out.print("Course Code to Drop: ");
+                        String code = scanner.nextLine();
+                        entity.dropCourse(code);
+                    }
+                } else {
+                    System.out.println("[ERROR] Unknown option.");
                 }
             } else if (choice.equals("4")) {
                 UniversityPerson entity = selectEntity();
