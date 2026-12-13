@@ -153,43 +153,41 @@ public class UniversityLegacySystem {
                 System.out.println("2. Update Visa Status (Exchange Only)");
                 System.out.println("3. Update Stipend Amount (TA Only)");
                 String sub = scanner.nextLine();
-            
-
-            if (sub.equals("1")) {
-            	if(target instanceof GraduateStudent){
-            GraduateStudent grad = (GraduateStudent) target;
-            System.out.print("New Thesis Topic: ");
-            grad.setThesisTopic(scanner.nextLine());
-            System.out.println("Updated successfully.");
-            } else {
-            	System.out.println("Selected entity is not a Graduate Student.");
-            }
-            } else if (sub.equals("2")) {
-            	if(target instanceof InternationalExchangeStudent){
-            InternationalExchangeStudent ex = (InternationalExchangeStudent) target;
-            System.out.print("New Visa Status: ");
-            ex.setVisaStatus(scanner.nextLine());
-            System.out.println("Updated successfully.");
-            } else {
-            	System.out.println("Selected entity is not an Exchange Student.");
-            }
-            } else if (sub.equals("3")) {
-            	if(target instanceof TeachingAssistant){
-            TeachingAssistant ta = (TeachingAssistant) target;
-            System.out.print("New Monthly Stipend: ");
-            ta.setMonthlyStipend(Double.parseDouble(scanner.nextLine()));
-            System.out.println("Updated successfully.");
-            } else {
-            	System.out.println("Selected entity is not a Teaching Assistant.");
-
-            }
-            } else {
-            	System.out.println("Invalid update choice.");
-            }
+                if (sub.equals("1")) {
+                    if(target instanceof GraduateStudent){
+                        GraduateStudent grad = (GraduateStudent) target;
+                        System.out.print("New Thesis Topic: ");
+                        grad.setThesisTopic(scanner.nextLine());
+                        System.out.println("Updated successfully.");
+                } else {
+                        System.out.println("Selected entity is not a Graduate Student.");
+                }
+                } else if (sub.equals("2")) {
+                    if(target instanceof InternationalExchangeStudent){
+                        InternationalExchangeStudent ex = (InternationalExchangeStudent) target;
+                        System.out.print("New Visa Status: ");
+                        ex.setVisaStatus(scanner.nextLine());
+                        System.out.println("Updated successfully.");
+                } else {
+                    System.out.println("Selected entity is not an Exchange Student.");
+                }
+                } else if (sub.equals("3")) {
+                    if(target instanceof TeachingAssistant){
+                        TeachingAssistant ta = (TeachingAssistant) target;
+                        System.out.print("New Monthly Stipend: ");
+                        ta.setMonthlyStipend(Double.parseDouble(scanner.nextLine()));
+                        System.out.println("Updated successfully.");
+                } else {
+                    System.out.println("Selected entity is not a Teaching Assistant.");
+        
+                }
+                } else {
+                    System.out.println("Invalid update choice.");
                 }
                     }
-                    scanner.close();
-                }
+                        }
+                        scanner.close();
+            }
 
     public static UniversityPerson selectEntity() {
         System.out.print("Enter Record Index (0 to " + (database.size() - 1) + "): ");
