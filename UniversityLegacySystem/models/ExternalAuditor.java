@@ -60,4 +60,5 @@ public class ExternalAuditor extends UniversityPerson {
     public String getOrganization() {
     return organization;
 }
+
 }
