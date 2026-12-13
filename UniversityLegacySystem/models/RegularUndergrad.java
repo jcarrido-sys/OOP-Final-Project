@@ -87,4 +87,7 @@ public class RegularUndergrad extends UniversityStudent {
             System.out.println("[CLEARANCE] HOLD: " + fullName + " still owes PHP " + balance);
         }
     }
+    public String getProgram() {
+    return program;
+}
 }

@@ -87,4 +87,11 @@ public class GraduateStudent extends UniversityStudent {
             System.out.println("[CLEARANCE] HOLD: Balance remaining PHP " + balance);
         }
     }
+    public String getThesisTopic() {
+    return thesisTopic;
+}
+
+public void setThesisTopic(String thesisTopic) {
+    this.thesisTopic = thesisTopic;
+}
 }

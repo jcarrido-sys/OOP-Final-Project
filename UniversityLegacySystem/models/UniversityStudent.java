@@ -11,4 +11,6 @@ public abstract class UniversityStudent extends UniversityPerson {
     public UniversityStudent(String id, String fullName) {
         super(id, fullName);
     }
+
+    
 }

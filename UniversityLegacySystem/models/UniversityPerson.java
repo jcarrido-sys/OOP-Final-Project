@@ -4,6 +4,7 @@ import interfaces.AcademicRecordOperation;
 import interfaces.BillingOperation;
 import interfaces.ClearanceOperation;
 import interfaces.CourseEnrollmentOperation;
+import interfaces.RegistrationOperation;
 
 
 public abstract class UniversityPerson implements RegistrationOperation,    
@@ -16,4 +17,12 @@ CourseEnrollmentOperation, BillingOperation, AcademicRecordOperation, ClearanceO
         this.id = id;
         this.fullName = fullName;
     }
+
+    public String getId() {
+    return id;
+}
+
+public String getFullName() {
+    return fullName;
+}
 }

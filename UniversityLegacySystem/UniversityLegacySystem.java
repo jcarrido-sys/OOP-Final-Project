@@ -47,19 +47,19 @@ public class UniversityLegacySystem {
                     // Naive downcasting without instanceof checks in unsafe paths or repetitive type checks
                     if (entity instanceof RegularUndergrad) {
                         RegularUndergrad u = (RegularUndergrad) entity;
-                        System.out.println(i + ": [UNDERGRAD] " + u.id + " - " + u.fullName + " (" + u.program + ")");
+                        System.out.println(i + ": [UNDERGRAD] " + u.getId() + " - " + u.getFullName() + " (" + u.getProgram() + ")");
                     } else if (entity instanceof GraduateStudent) {
                         GraduateStudent g = (GraduateStudent) entity;
-                        System.out.println(i + ": [GRAD] " + g.id + " - " + g.fullName + " (Thesis: " + g.thesisTopic + ")");
+                        System.out.println(i + ": [GRAD] " + g.getId() + " - " + g.getFullName() + " (Thesis: " + g.getThesisTopic() + ")");
                     } else if (entity instanceof InternationalExchangeStudent) {
                         InternationalExchangeStudent ex = (InternationalExchangeStudent) entity;
-                        System.out.println(i + ": [EXCHANGE] " + ex.id + " - " + ex.fullName + " (" + ex.homeUniversity + ")");
+                        System.out.println(i + ": [EXCHANGE] " + ex.getId() + " - " + ex.getFullName() + " (" + ex.getHomeUniversity() + ")");
                     } else if (entity instanceof TeachingAssistant) {
                         TeachingAssistant ta = (TeachingAssistant) entity;
-                        System.out.println(i + ": [TA] " + ta.id + " - " + ta.fullName + " (Assisting: " + ta.assignedCourse + ")");
+                        System.out.println(i + ": [TA] " + ta.getId() + " - " + ta.getFullName() + " (Assisting: " + ta.getAssignedCourse() + ")");
                     } else if (entity instanceof ExternalAuditor) {
                         ExternalAuditor au = (ExternalAuditor) entity;
-                        System.out.println(i + ": [AUDITOR] " + au.id + " - " + au.fullName + " (" + au.organization + ")");
+                        System.out.println(i + ": [AUDITOR] " + au.getId() + " - " + au.getFullName() + " (" + au.organization + ")");
                     }
                 }
             } else if (choice.equals("2")) {

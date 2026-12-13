@@ -57,4 +57,7 @@ public class ExternalAuditor extends UniversityPerson {
     public void approveClearance() {
         System.out.println("[CLEARANCE] Library/Campus pass " + (flatFeeBalance <= 0 ? "ACTIVE" : "SUSPENDED"));
     }
+    public String getOrganization() {
+    return organization;
+}
 }

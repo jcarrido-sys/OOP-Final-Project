@@ -70,4 +70,11 @@ public class TeachingAssistant extends UniversityPerson {
             System.out.println("[CLEARANCE] HOLD: TA owes PHP " + tuitionBalance);
         }
     }
+    public String getAssignedCourse() {
+    return assignedCourse;
+}
+
+public void setMonthlyStipend(double monthlyStipend) {
+    this.monthlyStipend = monthlyStipend;
+}
 }

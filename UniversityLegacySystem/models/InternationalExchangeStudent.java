@@ -74,4 +74,11 @@ public class InternationalExchangeStudent extends UniversityStudent {
             System.out.println("[CLEARANCE] HOLD: Check balance or visa status.");
         }
     }
+    public String getHomeUniversity() {
+    return homeUniversity;
+}
+
+public void setVisaStatus(String visaStatus) {
+    this.visaStatus = visaStatus;
+}
 }
