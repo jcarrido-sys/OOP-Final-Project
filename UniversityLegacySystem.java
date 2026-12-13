@@ -1,4 +1,3 @@
-
 import java.util.ArrayList;
 import java.util.Scanner;
 import models.ExternalAuditor;
@@ -191,7 +190,13 @@ public class UniversityLegacySystem {
 
     public static UniversityPerson selectEntity() {
         System.out.print("Enter Record Index (0 to " + (database.size() - 1) + "): ");
-        int idx = Integer.parseInt(scanner.nextLine());
+        int idx;
+        try {
+            idx = Integer.parseInt(scanner.nextLine());
+        } catch (NumberFormatException e) {
+            System.out.println("[ERROR] Invalid index.");
+            return null;
+        }
         if (idx < 0 || idx >= database.size()) {
             System.out.println("[ERROR] Invalid index.");
             return null;
