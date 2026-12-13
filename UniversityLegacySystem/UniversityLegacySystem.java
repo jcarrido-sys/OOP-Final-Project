@@ -1,7 +1,6 @@
 
 import java.util.ArrayList;
 import java.util.Scanner;
-
 import models.ExternalAuditor;
 import models.GraduateStudent;
 import models.InternationalExchangeStudent;
@@ -59,7 +58,7 @@ public class UniversityLegacySystem {
                         System.out.println(i + ": [TA] " + ta.getId() + " - " + ta.getFullName() + " (Assisting: " + ta.getAssignedCourse() + ")");
                     } else if (entity instanceof ExternalAuditor) {
                         ExternalAuditor au = (ExternalAuditor) entity;
-                        System.out.println(i + ": [AUDITOR] " + au.getId() + " - " + au.getFullName() + " (" + au.organization + ")");
+                        System.out.println(i + ": [AUDITOR] " + au.getId() + " - " + au.getFullName() + " (" + au.getOrganization() + ")");
                     }
                 }
             } else if (choice.equals("2")) {
