@@ -1,5 +1,7 @@
-package models;
+package models.UniversityPerson.UniversityStaff;
 import java.util.ArrayList;
+
+import models.UniversityPerson.UniversityPerson;
 
 public class ExternalAuditor extends UniversityPerson {
 

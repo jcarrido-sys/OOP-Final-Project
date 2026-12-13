@@ -1,4 +1,4 @@
-package models;
+package models.UniversityPerson;
 
 import interfaces.AcademicRecordOperation;
 import interfaces.BillingOperation;
