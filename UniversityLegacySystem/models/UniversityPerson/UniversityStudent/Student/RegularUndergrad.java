@@ -68,13 +68,18 @@ public class RegularUndergrad extends UniversityStudent {
 
     @Override
     public double calculateTuitionOrStipend() {
+        return balance;
+    }
+
+    @Override
+    public void assessTuition() {
         double ratePerUnit = 1500.0;
         double miscFee = 4500.0;
         double gross = (totalUnits * ratePerUnit) + miscFee;
 
-        balance = gross - (gross * discountRate);
-
-        return balance;
+        double newAssessedTuition = gross - (gross * discountRate);
+        balance += newAssessedTuition - assessedTuition;
+        assessedTuition = newAssessedTuition;
     }
 
     @Override

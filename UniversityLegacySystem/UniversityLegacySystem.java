@@ -84,8 +84,7 @@ public class UniversityLegacySystem {
                 } else if (type.equals("3")) {
                     System.out.print("Enter Home University: ");
                     String uni = scanner.nextLine();
-                    System.out.print("Enter Visa Status (ACTIVE/EXPIRED): ");
-                    String visa = scanner.nextLine();
+                    String visa = readVisaStatus();
                     InternationalExchangeStudent ex = new InternationalExchangeStudent(id, name, uni, visa);
                     ex.registerToSystem();
                     database.add(ex);
@@ -110,12 +109,19 @@ public class UniversityLegacySystem {
                 String option = scanner.nextLine();
                 if (option.equals("1")) {
                     UniversityPerson entity = selectEntity();
-                    if (entity != null) {
+                    if (entity instanceof ExternalAuditor) {
+                        System.out.print("Course Code (e.g., IT202): ");
+                        String code = scanner.nextLine();
+                        int units = 0; // Auditors don't have units, but we need to pass something
+                        entity.enrollCourse(code, units);
+                    }
+                    else if (entity != null) {
                         System.out.print("Course Code (e.g., IT202): ");
                         String code = scanner.nextLine();
                         System.out.print("Units: ");
                         int units = Integer.parseInt(scanner.nextLine());
                         entity.enrollCourse(code, units);
+                        entity.assessTuition();
                     }
                 } else if (option.equals("2")) {
                     UniversityPerson entity = selectEntity();
@@ -124,6 +130,7 @@ public class UniversityLegacySystem {
                         System.out.print("Course Code to Drop: ");
                         String code = scanner.nextLine();
                         entity.dropCourse(code);
+                        entity.assessTuition();
                     }
                 } else {
                     System.out.println("[ERROR] Unknown option.");
@@ -131,6 +138,7 @@ public class UniversityLegacySystem {
             } else if (choice.equals("4")) {
                 UniversityPerson entity = selectEntity();
                 if (entity != null) {
+                    entity.assessTuition();
                     double initialDue = entity.calculateTuitionOrStipend();
                     System.out.println("[ASSESSMENT] Initial Computed Amount: PHP " + initialDue);
                     System.out.print("Apply Grant/Discount? (y/n): ");
@@ -160,7 +168,7 @@ public class UniversityLegacySystem {
                     entity.approveClearance();
                 }
             } else if (choice.equals("7")) {
-                System.out.print("Enter Record Index to modify special attribute: ");
+                System.out.print("Enter Record Index to modify special attribute (0 to " + (database.size() - 1) + "): ");
                 int idx;
                 try {
                     idx = Integer.parseInt(scanner.nextLine());
@@ -190,8 +198,7 @@ public class UniversityLegacySystem {
                 } else if (sub.equals("2")) {
                     if(target instanceof InternationalExchangeStudent){
                         InternationalExchangeStudent ex = (InternationalExchangeStudent) target;
-                        System.out.print("New Visa Status: ");
-                        ex.setVisaStatus(scanner.nextLine());
+                        ex.setVisaStatus(readVisaStatus());
                         System.out.println("Updated successfully.");
                 } else {
                     System.out.println("Selected entity is not an Exchange Student.");
@@ -234,5 +241,18 @@ public class UniversityLegacySystem {
             return null;
         }
         return database.get(idx);
+    }
+
+    private static String readVisaStatus() {
+        while (true) {
+            System.out.print("Visa Status (1=ACTIVE, 2=EXPIRED): ");
+            String choice = scanner.nextLine();
+            if (choice.equals("1")) {
+                return "ACTIVE";
+            } else if (choice.equals("2")) {
+                return "EXPIRED";
+            }
+            System.out.println("[ERROR] Invalid visa status. Choose 1 or 2.");
+        }
     }
 }

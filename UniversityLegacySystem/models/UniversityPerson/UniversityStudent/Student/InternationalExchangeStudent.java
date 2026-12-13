@@ -26,6 +26,16 @@ public class InternationalExchangeStudent extends UniversityStudent {
             System.out.println("[ERROR] Cannot enroll. Visa is not ACTIVE.");
             return;
         }
+        for (String course : courses) {
+            if (course.startsWith(courseCode + " (")) {
+                System.out.println("[ERROR] Course already enrolled.");
+                return;
+            }
+        }
+        if (units <= 0) {
+            System.out.println("[ERROR] Units must be greater than zero.");
+            return;
+        }
 
         courses.add(courseCode + " (" + units + "u)");
         totalUnits += units;
@@ -60,12 +70,16 @@ public class InternationalExchangeStudent extends UniversityStudent {
 
     @Override
     public double calculateTuitionOrStipend() {
+        return balance;
+    }
+    @Override
+    public void assessTuition() {
         double adminFee = 5000.0;
         double foreignStudentSurcharge = 7500.0;
 
-        balance = adminFee + foreignStudentSurcharge;
+        assessedTuition = adminFee + foreignStudentSurcharge;
 
-        return balance;
+        balance = assessedTuition;
     }
 
     @Override

@@ -24,6 +24,12 @@ public class TeachingAssistant extends UniversityPerson {
 
     @Override
     public void enrollCourse(String courseCode, int u) {
+        for (String course : enrolledCourses) {
+            if (course.startsWith(courseCode + " (")) {
+                System.out.println("[ERROR] Course already enrolled.");
+                return;
+            }
+        }
         if (units <= 0) {
         System.out.println("[ERROR] Units must be greater than zero.");
         return;
@@ -61,11 +67,13 @@ public class TeachingAssistant extends UniversityPerson {
 
     @Override
     public double calculateTuitionOrStipend() {
+        return tuitionBalance;
+    }
+    @Override
+    public void assessTuition() {
         double grossTuition = (units * 2800.0) + 6000.0;
 
         tuitionBalance = grossTuition - monthlyStipend;
-
-        return tuitionBalance;
     }
 
     @Override

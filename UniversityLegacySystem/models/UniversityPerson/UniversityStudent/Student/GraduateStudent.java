@@ -19,6 +19,12 @@ public class GraduateStudent extends UniversityStudent {
 
     @Override
     public void enrollCourse(String courseCode, int units) {
+        for (String course : courses) {
+            if (course.startsWith(courseCode + " (")) {
+                System.out.println("[ERROR] Course already enrolled.");
+                return;
+            }
+        }
         if (units <= 0) {
         System.out.println("[ERROR] Units must be greater than zero.");
         return;
@@ -60,6 +66,11 @@ public class GraduateStudent extends UniversityStudent {
 
     @Override
     public double calculateTuitionOrStipend() {
+        return balance;
+    }
+
+    @Override
+    public void assessTuition() {
         double ratePerUnit = 2800.0;
         double labAndLibraryFee = 6000.0;
         double gross = (totalUnits * ratePerUnit) + labAndLibraryFee;
@@ -67,8 +78,6 @@ public class GraduateStudent extends UniversityStudent {
         balance = gross - researchGrant;
 
         if (balance < 0) balance = 0;
-
-        return balance;
     }
 
     @Override

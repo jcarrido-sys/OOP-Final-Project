@@ -8,6 +8,7 @@ public class ExternalAuditor extends UniversityPerson {
     protected String organization;
     protected ArrayList<String> auditedCourses = new ArrayList<>();
     protected double flatFeeBalance = 0.0;
+    protected double assessedFee = 0.0;
 
     public ExternalAuditor(String id, String fullName, String organization) {
         super(id, fullName);
@@ -33,8 +34,14 @@ public class ExternalAuditor extends UniversityPerson {
 
     @Override
     public double calculateTuitionOrStipend() {
-        flatFeeBalance = auditedCourses.size() * 2000.0;
         return flatFeeBalance;
+    }
+
+    @Override
+    public void assessTuition() {
+        double newAssessedFee = auditedCourses.size() * 2000.0;
+        flatFeeBalance += newAssessedFee - assessedFee;
+        assessedFee = newAssessedFee;
     }
 
     @Override
