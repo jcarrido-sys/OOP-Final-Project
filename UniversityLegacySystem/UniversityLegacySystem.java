@@ -109,13 +109,7 @@ public class UniversityLegacySystem {
                 String option = scanner.nextLine();
                 if (option.equals("1")) {
                     UniversityPerson entity = selectEntity();
-                    if (entity instanceof ExternalAuditor) {
-                        System.out.print("Course Code (e.g., IT202): ");
-                        String code = scanner.nextLine();
-                        int units = 0; // Auditors don't have units, but we need to pass something
-                        entity.enrollCourse(code, units);
-                    }
-                    else if (entity != null) {
+                    if (entity != null) {
                         System.out.print("Course Code (e.g., IT202): ");
                         String code = scanner.nextLine();
                         System.out.print("Units: ");
@@ -192,15 +186,15 @@ public class UniversityLegacySystem {
                         System.out.print("New Thesis Topic: ");
                         grad.setThesisTopic(scanner.nextLine());
                         System.out.println("Updated successfully.");
-                } else {
+                    } else {
                         System.out.println("Selected entity is not a Graduate Student.");
-                }
+                    }
                 } else if (sub.equals("2")) {
                     if(target instanceof InternationalExchangeStudent){
                         InternationalExchangeStudent ex = (InternationalExchangeStudent) target;
                         ex.setVisaStatus(readVisaStatus());
                         System.out.println("Updated successfully.");
-                } else {
+                    } else {
                     System.out.println("Selected entity is not an Exchange Student.");
                 }
                 } else if (sub.equals("3")) {

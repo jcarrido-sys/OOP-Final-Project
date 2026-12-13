@@ -30,7 +30,7 @@ public class TeachingAssistant extends UniversityPerson {
                 return;
             }
         }
-        if (units <= 0) {
+        if (u <= 0) {
         System.out.println("[ERROR] Units must be greater than zero.");
         return;
         }
