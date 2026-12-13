@@ -31,8 +31,28 @@ public class TeachingAssistant extends UniversityPerson {
 
     @Override
     public void dropCourse(String courseCode) {
-        enrolledCourses.removeIf(c -> c.startsWith(courseCode));
-        System.out.println("[DROP] TA dropped " + courseCode);
+        for (int i = 0; i < enrolledCourses.size(); i++) {
+            if (enrolledCourses.get(i).startsWith(courseCode + " (")) {
+
+                String course = enrolledCourses.get(i);
+
+                int start = course.indexOf("(") + 1;
+                int end = course.indexOf("u)");
+
+                int u = Integer.parseInt(
+                    course.substring(start, end)
+                );
+
+                units -= u;
+                enrolledCourses.remove(i);
+
+                System.out.println("[DROP] Removed "
+                    + courseCode + " from exchange record.");
+
+                return;
+            }
+        }
+        System.out.println("[WARN] Course not found.");
     }
 
     @Override

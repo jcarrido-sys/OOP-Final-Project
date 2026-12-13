@@ -32,14 +32,27 @@ public class RegularUndergrad extends UniversityStudent {
     @Override
     public void dropCourse(String courseCode) {
         for (int i = 0; i < courses.size(); i++) {
-            if (courses.get(i).startsWith(courseCode)) {
-                courses.remove(i);
-                totalUnits -= 3;
-                System.out.println("[DROP] Dropped " + courseCode + " for " + fullName);
-                return;
-            }
-        }
+            if (courses.get(i).startsWith(courseCode + " (")) {
+            String course = courses.get(i);
 
+            // Extract units from the course String
+            int start = course.indexOf("(") + 1;
+            int end = course.indexOf("u)");
+
+            int units = Integer.parseInt(
+                course.substring(start, end)
+            );
+
+            totalUnits -= units;
+
+            courses.remove(i);
+
+            System.out.println("[DROP] Dropped " + courseCode + " for " + fullName);
+            return;
+            }
+            
+
+        }
         System.out.println("[WARN] Course not found.");
     }
 
