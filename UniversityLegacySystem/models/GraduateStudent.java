@@ -94,4 +94,12 @@ public class GraduateStudent extends UniversityStudent {
 public void setThesisTopic(String thesisTopic) {
     this.thesisTopic = thesisTopic;
 }
+    public double getResearchGrant() {
+        return researchGrant;
+    }
+
+public void setResearchGrant(double researchGrant) {
+    this.researchGrant = researchGrant;
+}
+
 }

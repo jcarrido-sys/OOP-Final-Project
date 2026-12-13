@@ -158,17 +158,17 @@ public class UniversityLegacySystem {
                 if (sub.equals("1")) {
                     GraduateStudent grad = (GraduateStudent) target;
                     System.out.print("New Thesis Topic: ");
-                    grad.thesisTopic = scanner.nextLine();
+                    grad.setThesisTopic(scanner.nextLine());
                     System.out.println("Updated successfully.");
                 } else if (sub.equals("2")) {
                     InternationalExchangeStudent ex = (InternationalExchangeStudent) target;
                     System.out.print("New Visa Status: ");
-                    ex.visaStatus = scanner.nextLine();
+                    ex.setVisaStatus(scanner.nextLine());
                     System.out.println("Updated successfully.");
                 } else if (sub.equals("3")) {
                     TeachingAssistant ta = (TeachingAssistant) target;
                     System.out.print("New Monthly Stipend: ");
-                    ta.monthlyStipend = Double.parseDouble(scanner.nextLine());
+                    ta.setMonthlyStipend(Double.parseDouble(scanner.nextLine()));
                     System.out.println("Updated successfully.");
                 }
             } else if (choice.equals("0")) {
