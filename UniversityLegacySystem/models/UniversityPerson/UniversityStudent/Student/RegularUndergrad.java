@@ -1,4 +1,6 @@
-package models;
+package models.UniversityPerson.UniversityStudent.Student;
+
+import models.UniversityPerson.UniversityStudent.UniversityStudent;
 
 public class RegularUndergrad extends UniversityStudent {
 
@@ -89,5 +91,5 @@ public class RegularUndergrad extends UniversityStudent {
     }
     public String getProgram() {
     return program;
-}
+    }
 }

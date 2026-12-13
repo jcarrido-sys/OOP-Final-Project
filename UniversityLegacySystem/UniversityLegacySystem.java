@@ -1,11 +1,11 @@
 import java.util.ArrayList;
 import java.util.Scanner;
-import models.ExternalAuditor;
-import models.GraduateStudent;
-import models.InternationalExchangeStudent;
-import models.RegularUndergrad;
-import models.TeachingAssistant;
-import models.UniversityPerson;
+import models.UniversityPerson.UniversityPerson;
+import models.UniversityPerson.UniversityStaff.ExternalAuditor;
+import models.UniversityPerson.UniversityStaff.TeachingAssistant;
+import models.UniversityPerson.UniversityStudent.Student.GraduateStudent;
+import models.UniversityPerson.UniversityStudent.Student.InternationalExchangeStudent;
+import models.UniversityPerson.UniversityStudent.Student.RegularUndergrad;
 
 public class UniversityLegacySystem {
 
@@ -183,11 +183,17 @@ public class UniversityLegacySystem {
                 } else {
                     System.out.println("Invalid update choice.");
                 }
-                    }
-                        }
-                        scanner.close();
+                
             }
-
+             else if (choice.equals("0")) {
+                running = false;
+                System.out.println("Shutting down University Legacy System...");
+            } else {
+                System.out.println("Invalid option.");
+            }
+        }
+        scanner.close();
+    }
     public static UniversityPerson selectEntity() {
         System.out.print("Enter Record Index (0 to " + (database.size() - 1) + "): ");
         int idx;

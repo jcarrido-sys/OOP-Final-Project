@@ -1,5 +1,7 @@
-package models;
+package models.UniversityPerson.UniversityStudent;
 import java.util.ArrayList;
+
+import models.UniversityPerson.UniversityPerson;
 
 public abstract class UniversityStudent extends UniversityPerson {
 

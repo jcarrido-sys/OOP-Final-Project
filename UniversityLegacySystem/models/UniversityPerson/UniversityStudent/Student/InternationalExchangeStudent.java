@@ -1,4 +1,6 @@
-package models;
+package models.UniversityPerson.UniversityStudent.Student;
+
+import models.UniversityPerson.UniversityStudent.UniversityStudent;
 
 public class InternationalExchangeStudent extends UniversityStudent {
 
