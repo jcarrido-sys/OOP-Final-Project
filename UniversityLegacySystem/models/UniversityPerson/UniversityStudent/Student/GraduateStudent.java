@@ -19,6 +19,10 @@ public class GraduateStudent extends UniversityStudent {
 
     @Override
     public void enrollCourse(String courseCode, int units) {
+        if (units <= 0) {
+        System.out.println("[ERROR] Units must be greater than zero.");
+        return;
+        }
         if (totalUnits + units > 12) {
             System.out.println("[ERROR] Grad max unit load (12) exceeded for " + fullName);
             return;

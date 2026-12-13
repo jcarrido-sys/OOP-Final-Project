@@ -19,6 +19,18 @@ public class RegularUndergrad extends UniversityStudent {
 
     @Override
     public void enrollCourse(String courseCode, int units) {
+        for (String course : courses) {
+            if (course.startsWith(courseCode + " (")) {
+                System.out.println("[ERROR] Course already enrolled.");
+                return;
+            }
+        }
+
+        if (units <= 0) {
+        System.out.println("[ERROR] Units must be greater than zero.");
+        return;
+        }
+
         if (totalUnits + units > 24) {
             System.out.println("[ERROR] Max unit load (24) exceeded for " + fullName);
             return;

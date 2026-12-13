@@ -24,6 +24,10 @@ public class TeachingAssistant extends UniversityPerson {
 
     @Override
     public void enrollCourse(String courseCode, int u) {
+        if (units <= 0) {
+        System.out.println("[ERROR] Units must be greater than zero.");
+        return;
+        }
         enrolledCourses.add(courseCode + " (" + u + "u)");
         units += u;
         System.out.println("[ENROLL] TA " + fullName + " enrolled in " + courseCode);
