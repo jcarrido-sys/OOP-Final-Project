@@ -145,7 +145,17 @@ public class UniversityLegacySystem {
                 }
             } else if (choice.equals("7")) {
                 System.out.print("Enter Record Index to modify special attribute: ");
-                int idx = Integer.parseInt(scanner.nextLine());
+                int idx;
+                try {
+                    idx = Integer.parseInt(scanner.nextLine());
+                } catch (NumberFormatException e) {
+                    System.out.println("[ERROR] Invalid index.");
+                    continue;
+                }
+                if (idx < 0 || idx >= database.size()) {
+                    System.out.println("[ERROR] Invalid index.");
+                    continue;
+                }     
                 UniversityPerson target = database.get(idx);
 
                 System.out.println("1. Update Thesis Topic (Grad Only)");
