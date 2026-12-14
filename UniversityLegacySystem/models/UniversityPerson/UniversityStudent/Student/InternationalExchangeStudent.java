@@ -6,6 +6,7 @@ public class InternationalExchangeStudent extends UniversityStudent {
 
     protected String homeUniversity;
     protected String visaStatus;
+    protected double discountRate = 0.0;
 
     public InternationalExchangeStudent(String id, String fullName, String homeUniversity, String visaStatus) {
 
@@ -70,16 +71,16 @@ public class InternationalExchangeStudent extends UniversityStudent {
 
     @Override
     public double calculateTuitionOrStipend() {
+        assessTuition();
         return balance;
     }
     @Override
     public void assessTuition() {
         double adminFee = 5000.0;
         double foreignStudentSurcharge = 7500.0;
-
-        assessedTuition = adminFee + foreignStudentSurcharge;
-
-        balance = assessedTuition;
+        double newAssessedTuition = adminFee + (foreignStudentSurcharge - (foreignStudentSurcharge * discountRate));
+        balance += newAssessedTuition - assessedTuition;
+        assessedTuition = newAssessedTuition;
     }
 
     @Override
@@ -90,8 +91,8 @@ public class InternationalExchangeStudent extends UniversityStudent {
 
     @Override
     public void applyScholarshipOrGrant(double percentage) {
-        balance -= (7500.0 * percentage);
-        System.out.println("[GRANT] Applied partner MOU discount to surcharge.");
+        this.discountRate = percentage;
+        System.out.println("[GRANT] Applied partner MOU " + (percentage * 100) + "% discount to surcharge.");
     }
 
     @Override

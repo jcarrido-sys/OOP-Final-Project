@@ -66,6 +66,7 @@ public class GraduateStudent extends UniversityStudent {
 
     @Override
     public double calculateTuitionOrStipend() {
+        assessTuition();
         return balance;
     }
 
@@ -75,7 +76,9 @@ public class GraduateStudent extends UniversityStudent {
         double labAndLibraryFee = 6000.0;
         double gross = (totalUnits * ratePerUnit) + labAndLibraryFee;
 
-        balance = gross - researchGrant;
+        double newAssessedTuition = gross - researchGrant;
+        balance += newAssessedTuition - assessedTuition;
+        assessedTuition = newAssessedTuition;
 
         if (balance < 0) balance = 0;
     }
@@ -93,6 +96,10 @@ public class GraduateStudent extends UniversityStudent {
 
     @Override
     public void applyScholarshipOrGrant(double flatAmount) {
+        if (flatAmount < 0) {
+            System.out.println("[ERROR] Grant amount cannot be negative.");
+            return;
+        }
         this.researchGrant = flatAmount;
         System.out.println("[GRANT] Applied research grant of PHP " + flatAmount + " to " + fullName);
     }

@@ -138,14 +138,47 @@ public class UniversityLegacySystem {
                     System.out.print("Apply Grant/Discount? (y/n): ");
                     if (scanner.nextLine().equalsIgnoreCase("y")) {
                         // Inconsistent parameter behavior exposed to caller!
+                        double val;
                         if (entity instanceof GraduateStudent) {
                             System.out.print("Enter flat research grant in PHP: ");
+                            try {
+                                val = Double.parseDouble(scanner.nextLine());
+                            } catch (NumberFormatException e) {
+                                System.out.println("[ERROR] Invalid value.");
+                                continue;
+                            }
+                            if (val < 0) {
+                                System.out.println("[ERROR] Invalid value.");
+                                continue;
+                            }
+                        } else if (entity instanceof TeachingAssistant) {
+                            System.out.print("Enter flat TA stipend grant in PHP: ");
+                            try {
+                                val = Double.parseDouble(scanner.nextLine());
+                            } catch (NumberFormatException e) {
+                                System.out.println("[ERROR] Invalid value.");
+                                continue;
+                            }
+                            if (val < 0) {
+                                System.out.println("[ERROR] Invalid value.");
+                                continue;
+                            }
                         } else {
                             System.out.print("Enter discount rate (e.g., 0.20 for 20%): ");
+                            try {
+                                val = Double.parseDouble(scanner.nextLine());
+                            } catch (NumberFormatException e) {
+                                System.out.println("[ERROR] Invalid value.");
+                                continue;
+                            }
+                            if (val < 0 || val > 1.0) {
+                                System.out.println("[ERROR] Invalid value.");
+                                continue;
+                            }
                         }
-                        double val = Double.parseDouble(scanner.nextLine());
                         entity.applyScholarshipOrGrant(val);
                         System.out.println("[ASSESSMENT] Updated Amount: PHP " + entity.calculateTuitionOrStipend());
+                        
                     }
                 }
             } else if (choice.equals("5")) {
@@ -185,30 +218,35 @@ public class UniversityLegacySystem {
                         GraduateStudent grad = (GraduateStudent) target;
                         System.out.print("New Thesis Topic: ");
                         grad.setThesisTopic(scanner.nextLine());
-                        System.out.println("Updated successfully.");
+                        System.out.println("[SUCCESS] Updated successfully.");
                     } else {
-                        System.out.println("Selected entity is not a Graduate Student.");
+                        System.out.println("[ERROR] Selected entity is not a Graduate Student.");
                     }
                 } else if (sub.equals("2")) {
                     if(target instanceof InternationalExchangeStudent){
                         InternationalExchangeStudent ex = (InternationalExchangeStudent) target;
                         ex.setVisaStatus(readVisaStatus());
-                        System.out.println("Updated successfully.");
+                        System.out.println("[SUCCESS] Updated successfully.");
                     } else {
-                    System.out.println("Selected entity is not an Exchange Student.");
+                    System.out.println("[ERROR] Selected entity is not an Exchange Student.");
                 }
                 } else if (sub.equals("3")) {
                     if(target instanceof TeachingAssistant){
                         TeachingAssistant ta = (TeachingAssistant) target;
                         System.out.print("New Monthly Stipend: ");
-                        ta.setMonthlyStipend(Double.parseDouble(scanner.nextLine()));
-                        System.out.println("Updated successfully.");
+                        try {
+                            double stipend = Double.parseDouble(scanner.nextLine());
+                            ta.setMonthlyStipend(stipend);
+                            System.out.println("[SUCCESS] Updated successfully.");
+                        } catch (NumberFormatException e) {
+                            System.out.println("[ERROR] Invalid stipend value.");
+                        }
                 } else {
-                    System.out.println("Selected entity is not a Teaching Assistant.");
+                    System.out.println("[ERROR] Selected entity is not a Teaching Assistant.");
         
                 }
                 } else {
-                    System.out.println("Invalid update choice.");
+                    System.out.println("[ERROR] Invalid update choice.");
                 }
                 
             }
@@ -216,7 +254,7 @@ public class UniversityLegacySystem {
                 running = false;
                 System.out.println("Shutting down University Legacy System...");
             } else {
-                System.out.println("Invalid option.");
+                System.out.println("[ERROR] Invalid option.");
             }
         }
         scanner.close();
