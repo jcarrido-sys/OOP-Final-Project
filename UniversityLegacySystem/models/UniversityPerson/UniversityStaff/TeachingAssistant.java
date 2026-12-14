@@ -10,7 +10,6 @@ public class TeachingAssistant extends UniversityPerson {
     protected int units = 0;
     protected double tuitionBalance = 0.0;
     protected double monthlyStipend = 18000.0;
-    protected double stipendGrant = 0.0;
     protected double assessedTuition = 0.0;
     protected boolean cleared = false;
 
@@ -69,13 +68,14 @@ public class TeachingAssistant extends UniversityPerson {
 
     @Override
     public double calculateTuitionOrStipend() {
+        assessTuition();
         return tuitionBalance;
     }
     @Override
     public void assessTuition() {
         double grossTuition = (units * 2800.0) + 6000.0;
 
-        double newAssessedTuition = grossTuition - monthlyStipend - stipendGrant;
+        double newAssessedTuition = grossTuition - monthlyStipend;
         tuitionBalance += newAssessedTuition - assessedTuition;
         assessedTuition = newAssessedTuition;
     }
@@ -87,16 +87,9 @@ public class TeachingAssistant extends UniversityPerson {
     }
 
     @Override
-    public void applyScholarshipOrGrant(double flatGrant) {
-        if (flatGrant < 0) {
-            System.out.println("[ERROR] Grant amount cannot be negative.");
-            return;
-        }
-
-        stipendGrant = flatGrant;
-        assessTuition();
-        System.out.println("[GRANT] Applied flat TA stipend grant of PHP " + flatGrant
-                + ". Net balance: PHP " + tuitionBalance);
+    public void applyScholarshipOrGrant(double percentage) {
+        monthlyStipend += (monthlyStipend * percentage);
+        System.out.println("[PAYROLL] TA stipend increased to PHP " + monthlyStipend);
     }
 
     @Override

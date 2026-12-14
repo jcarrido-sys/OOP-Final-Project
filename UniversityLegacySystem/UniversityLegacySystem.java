@@ -151,18 +151,6 @@ public class UniversityLegacySystem {
                                 System.out.println("[ERROR] Invalid value.");
                                 continue;
                             }
-                        } else if (entity instanceof TeachingAssistant) {
-                            System.out.print("Enter flat TA stipend grant in PHP: ");
-                            try {
-                                val = Double.parseDouble(scanner.nextLine());
-                            } catch (NumberFormatException e) {
-                                System.out.println("[ERROR] Invalid value.");
-                                continue;
-                            }
-                            if (val < 0) {
-                                System.out.println("[ERROR] Invalid value.");
-                                continue;
-                            }
                         } else {
                             System.out.print("Enter discount rate (e.g., 0.20 for 20%): ");
                             try {

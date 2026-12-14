@@ -8,6 +8,7 @@ public class ExternalAuditor extends UniversityPerson {
     protected String organization;
     protected ArrayList<String> auditedCourses = new ArrayList<>();
     protected double flatFeeBalance = 0.0;
+    protected double discountRate = 0.0;
     protected double assessedFee = 0.0;
 
     public ExternalAuditor(String id, String fullName, String organization) {
@@ -34,12 +35,14 @@ public class ExternalAuditor extends UniversityPerson {
 
     @Override
     public double calculateTuitionOrStipend() {
+        assessTuition();
         return flatFeeBalance;
     }
 
     @Override
     public void assessTuition() {
-        double newAssessedFee = auditedCourses.size() * 2000.0;
+        double grossFee = auditedCourses.size() * 2000.0;
+        double newAssessedFee = grossFee - (grossFee * this.discountRate);
         flatFeeBalance += newAssessedFee - assessedFee;
         assessedFee = newAssessedFee;
     }
@@ -52,7 +55,7 @@ public class ExternalAuditor extends UniversityPerson {
 
     @Override
     public void applyScholarshipOrGrant(double percentage) {
-        flatFeeBalance -= (flatFeeBalance * percentage);
+        this.discountRate = percentage;
         System.out.println("[BILLING] Corporate partner discount applied.");
     }
 
